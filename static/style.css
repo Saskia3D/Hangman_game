@@ -1,0 +1,44 @@
+body {
+    font-family:Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width:50%;
+    margin: auto;
+    overflow:hidden;
+    padding-top:20px;
+}
+h1{
+    text-align:center;
+    margin-top:20px;
+}
+pre,p {
+    font-size: 20px;
+    text-align: center;
+}
+form {
+    text-align: center;
+    margin-top: 20px;
+}
+input[Type='text' ]{
+    padding: 10px;
+    font-size:10px;
+}
+
+button{
+    padding:10px, 20px;
+    font-size:10px;
+    background-color: #333;
+    color:#fff;
+    border: none;
+    cursor: pointer;
+
+}
+a{
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+
+}
