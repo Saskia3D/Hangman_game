@@ -42,3 +42,35 @@ a{
     margin-top: 20px;
 
 }
+.alphabet {
+   display:grid;
+   grid-template-columns: repeat(10,1fr);
+   gap:10px ;
+   justify-content: center;
+   align-items: center;
+}
+ button {
+    padding: 15px;
+    width:fit-content;
+    background-color:#282b28;
+    font-family:Arial, Helvetica, sans-serif;
+    cursor:pointer;
+    border-radius: 4px;
+    box-shadow: #282b28;
+    font-style:bold;
+}
+.alphabet button:hover {
+    background-color: #68aea3;
+
+}
+.alphabet button:nth-child(11){
+   grid-column-start:2;
+}
+.alphabet button:nth-child(20){
+    grid-column-start:3;
+}
+#submit{
+    color:#000;
+    background-color: #D0FEf0;
+
+}
