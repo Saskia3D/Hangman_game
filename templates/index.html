@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hangman</title>
@@ -10,44 +10,22 @@
 <body>
 <div class="container">
     <h1>Hangman Game</h1>
-    <p>word: {{word_display}}</p>
-    <p>Guesses: {{guesses}}</p>
-    <p> Misses:{{misses }}</p>
-    <p>{{message}}</p>
+    <p id = word-display>word: {{word_display}}</p>
+    <p id = guess>Guesses: {{guesses}}</p>
+    <p id = misses > Misses:{{misses }}</p>
+    <p id = message>{{message}}</p>
     {% if '_' not in word_display %}
-        <p>Congratulations, you won!</p>
+        <p id="game win">Congratulations, you won!</p>
         <a href="{{url_for('reset')}}">Play Again</a>
     {% elif misses >=8 %}
-        <p> Sorry, you lost! The word was {{session.word}}</p>
+        <p id = game-loss> Sorry, you lost! The word was {{session.word}}</p>
         <a href="{{url_for('reset')}}">Play Again</a>
     {% else %}
     <div class="alphabet"> <!--Display inputs as button-->
-        <button name="guess" value="Q">Q</button>
-        <button name="guess" value="W">W</button>
-        <button name="guess" value="E">E</button>
-        <button name="guess" value="R">R</button>
-        <button name="guess" value="T">T</button>
-        <button name="guess" value="Y">Y</button>
-        <button name="guess" value="U">U</button>
-        <button name="guess" value="I">I</button>
-        <button name="guess" value="O">O</button>
-        <button name="guess" value="P">P</button>
-        <button name="guess" value="A">A</button>
-        <button name="guess" value="S">S</button>
-        <button name="guess" value="D">D</button>
-        <button name="guess" value="F">F</button>
-        <button name="guess" value="G">G</button>
-        <button name="guess" value="H">H</button>
-        <button name="guess" value="J">J</button>
-        <button name="guess" value="K">K</button>
-        <button name="guess" value="L">L</button>
-        <button name="guess" value="Z">Z</button>
-        <button name="guess" value="X">X</button>
-        <button name="guess" value="C">C</button>
-        <button name="guess" value="v">V</button>
-        <button name="guess" value="B">B</button>
-        <button name="guess" value="N">N</button>
-        <button name="guess" value="M">M</button>
+        {% set alphabet ="QWERTYUIOPASDFGHJKLZXCVBNM" %}
+       {% for letter in alphabet %}
+                <button class="key" name="guess" value="{{ letter }}" {% if letter in guesses %}disabled{% endif %}>{{ letter }}</button>
+        {% endfor %}
     </div>
         <form action="{{ url_for('guess') }}" method="POST">
             <button id="submit" type="submit">Guess</button>
